@@ -1,0 +1,78 @@
+{
+    "manifest_version": 3,
+    "name": "TecPendientes Inspector",
+    "version": "2.0.0",
+    "description": "Consulta actividades, calificaciones, cursos, comunidades y opiniones de profesores del TEC.",
+    "icons": {
+        "16": "icons/logo16.png",
+        "32": "icons/logo32.png",
+        "48": "icons/logo48.png",
+        "128": "icons/logo128.png"
+    },
+    "permissions": [
+        "storage"
+    ],
+    "host_permissions": [
+        "https://tecdigital.tec.ac.cr/*",
+        "https://tec-appsext.itcr.ac.cr/*",
+        "https://costarica.misprofesores.com/*"
+    ],
+    "background": {
+        "scripts": [
+            "background.js"
+        ]
+    },
+    "action": {
+        "default_title": "TecPendientes",
+        "default_popup": "popup/popup.html",
+        "default_icon": {
+            "16": "icons/logo16.png",
+            "32": "icons/logo32.png",
+            "48": "icons/logo48.png"
+        }
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "https://tecdigital.tec.ac.cr/dotlrn/index",
+                "https://tecdigital.tec.ac.cr/dotlrn/index?*",
+                "https://tecdigital.tec.ac.cr/dotlrn/"
+            ],
+            "js": [
+                "content/general/configuracion.js",
+                "content/general/utils.js",
+                "content/general/styles.js",
+                "content/cache/usuario.js",
+                "content/cache/almacenamiento.js",
+                "content/cursos/cursos.js",
+                "content/cursos/comunidades.js",
+                "content/cursos/evaluaciones.js",
+                "content/cursos/calificaciones.js",
+                "content/cursos/uiCursos.js",
+                "content/actividades/fechas.js",
+                "content/actividades/actividades.js",
+                "content/actividades/clasificacion.js",
+                "content/actividades/calendario.js",
+                "content/actividades/ui.js",
+                "content/main.js"
+            ],
+            "run_at": "document_idle"
+        },
+        {
+            "matches": [
+                "https://tec-appsext.itcr.ac.cr/matricula/*",
+                "https://tec-appsext.itcr.ac.cr/Matricula/*"
+            ],
+            "js": [
+                "content/general/configuracion.js",
+                "content/cache/profesores.js",
+                "content/matricula/profesores.js",
+                "content/matricula/misProfesores.js",
+                "content/matricula/uiMatricula.js",
+                "content/general/styles.js",
+                "content/matricula/main.js"
+            ],
+            "run_at": "document_idle"
+        }
+    ]
+}

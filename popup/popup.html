@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TecPendientes Inspector</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <header class="encabezado">
+        <img src="../icons/logo48.png" class="logo" alt="">
+        <div>
+            <h1>TecPendientes</h1>
+            <p>Inspector - <span id="version"></span></p>
+        </div>
+    </header>
+    <main>
+        <h2>Personalizar funcionalidades</h2>
+        <label class="funcionalidad">
+            <div class="informacion">
+                <span class="nombre">Actividades</span>
+                <span class="descripcion">Pendientes, entregadas y calendario.</span>
+            </div>
+            <input type="checkbox" id="actividades" class="interruptor" disabled>
+        </label>
+        <label class="funcionalidad">
+            <div class="informacion">
+                <span class="nombre">Cursos y comunidades</span>
+                <span class="descripcion">Tablas de cursos y calificaciones.</span>
+            </div>
+            <input type="checkbox" id="cursos" class="interruptor" disabled>
+        </label>
+        <label class="funcionalidad">
+            <div class="informacion">
+                <span class="nombre">Matrícula</span>
+                <span class="descripcion">Calificaciones y opiniones de profesores.</span>
+            </div>
+            <input type="checkbox" id="matricula" class="interruptor" disabled>
+        </label>
+        <p id="estado" role="status">Cargando configuración...</p>
+    </main>
+    <footer>
+        <span id="contador"></span>
+    </footer>
+    <script src="../content/general/configuracion.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>
